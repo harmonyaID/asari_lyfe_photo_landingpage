@@ -8,6 +8,8 @@ import Script from "next/script";
 import { ToastContainer } from "react-toastify";
 import { Inter } from "@/configs/fonts";
 import { getAppSettings } from "@/setting/services/app-setting";
+import { FacebookPixel } from "@/components/misc/facebook-pixel/components";
+import { FB_PIXEL_ID } from "@/helpers/pixel/functions";
 
 export async function generateMetadata() : Promise<Metadata> {
 
@@ -46,6 +48,16 @@ export default function RootLayout({
                 <Script src="/js/bootstrap.js"/>
                 { children }
                 <ToastContainer/>
+                
+                <FacebookPixel/>
+                <noscript>
+                    <img 
+                        height="1" 
+                        width="1" 
+                        style="display:none"
+                        src={`https://www.facebook.com/tr?id=${FB_PIXEL_ID}&ev=PageView&noscript=1`}
+                    />
+                </noscript>
             </body>
         </html>
     )
