@@ -93,7 +93,7 @@ export const LocationForm : FC = () => {
                         />
                     ) }
                 </div>
-                <div>
+                <div className="grid-span-2">
                     <Input
                         name="roomNumber"
                         error={ errors.roomNumber || '' }
@@ -101,17 +101,6 @@ export const LocationForm : FC = () => {
                         onChange={handleChange}
                         label="Room"
                         placeholder="e.g HI-203"
-                    />
-                </div>
-                <div>
-                    <Input
-                        name="paxQty"
-                        error={ errors.paxQty || '' }
-                        value={formData.paxQty || ''}
-                        onChange={handleChange}
-                        label="PAX"
-                        placeholder="e.g 1"
-                        type="number"
                     />
                 </div>
                 <div className="grid-span-2 grid-span-md-1">

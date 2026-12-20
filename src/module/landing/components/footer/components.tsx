@@ -10,6 +10,8 @@ import Link from "next/link"
 import { FC, useContext, useEffect, useRef } from "react"
 import { Mail, MapPin, Phone } from "react-feather"
 import { FooterProps } from "./props"
+import { Swiper, SwiperSlide } from "swiper/react"
+import { Autoplay, Grid, Pagination } from "swiper/modules"
 
 const filter = {
     isActive        : '1',
@@ -84,48 +86,86 @@ export const Footer : FC<FooterProps> = ({
                     className="grid-span-md-3 grid-span-lg-4 grid-span-xxl-6"
                 >
                     <h2>Contact Us</h2>
-                    <div className="d-grid grid-cols-md-2 grid-cols-xxl-4 gap-5">
-                        { isLoading ? (
-                            <></>
-                        ) : error || data?.status?.code != 200 ? (
-                            <div className="grid-span-4 text-center">
-                                Failed to fetch the data, please check your connection
-                            </div>
-                        ) : data.result?.map((item) => (
-                            <section 
-                                key={`item-${item.id}`}
-                            >
-                                <h3>{ item.name }</h3>
-                                <div className="d-flex gap-2 align-items-start">
-                                    <MapPin
-                                        size="1.25rem"
-                                        className="text-primary flex-shrink-0 flex-grow-0 pt-1"
-                                    />
-                                    <p className={`text-break ${NunitoSans.className}`}>
-                                        { item.address }
-                                    </p>
-                                </div>
-                                <div className="d-flex gap-2 align-items-start">
-                                    <Phone
-                                        size="1.25rem"
-                                        className="text-primary flex-shrink-0 flex-grow-0 pt-1"
-                                    />
-                                    <p className={`text-break ${NunitoSans.className}`}>
-                                        { item.phone }
-                                    </p>
-                                </div>
-                                <div className="d-flex gap-2 align-items-start">
-                                    <Mail
-                                        size="1.25rem"
-                                        className="text-primary flex-shrink-0 flex-grow-0 pt-1"
-                                    />
-                                    <p className={`text-break ${NunitoSans.className}`}>
-                                        { item.email || '-' }
-                                    </p>
-                                </div>
-                            </section>
-                        )) }
-                    </div>
+                    { isLoading ? (
+                        <></>
+                    ) : error || data?.status?.code != 200 ? (
+                        <div className="text-center">
+                            Failed to fetch the data, please check your connection
+                        </div>
+                    ) : (
+                        <Swiper
+                            modules={[Pagination, Autoplay, Grid]}
+                            spaceBetween={64}
+                            slidesPerView={1}
+                            grid={{
+                                rows: 1,
+                                fill: 'row'
+                            }}
+                            breakpoints={{ 
+                                768: { 
+                                    slidesPerView: 2,
+                                    grid: {
+                                        rows: 1
+                                    }
+                                }, 
+                                1200: { 
+                                    slidesPerView: 3,
+                                    grid: {
+                                        rows: 2
+                                    }
+                                }, 
+                                1400: { 
+                                    slidesPerView: 4,
+                                    grid: {
+                                        rows: 2
+                                    }
+                                }, 
+                            }}
+                            pagination={{
+                                clickable: true,
+                                dynamicBullets: true
+                            }}
+                            autoplay={{
+                                delay: 5000
+                            }}
+                            className="w-100"
+                        >
+                            {  data.result?.map((item) => (
+                                <SwiperSlide key={`item-${item.id}`}>
+                                    <section>
+                                        <h3>{ item.name }</h3>
+                                        <div className="d-flex gap-2 align-items-start">
+                                            <MapPin
+                                                size="1.25rem"
+                                                className="text-primary flex-shrink-0 flex-grow-0 pt-1"
+                                            />
+                                            <p className={`text-break ${NunitoSans.className}`}>
+                                                { item.address }
+                                            </p>
+                                        </div>
+                                        <div className="d-flex gap-2 align-items-start">
+                                            <Phone
+                                                size="1.25rem"
+                                                className="text-primary flex-shrink-0 flex-grow-0 pt-1"
+                                            />
+                                            <p className={`text-break ${NunitoSans.className}`}>
+                                                { item.phone }
+                                            </p>
+                                        </div>
+                                        <div className="d-flex gap-2 align-items-start">
+                                            <Mail
+                                                size="1.25rem"
+                                                className="text-primary flex-shrink-0 flex-grow-0 pt-1"
+                                            />
+                                            <p className={`text-break ${NunitoSans.className}`}>
+                                                { item.email || '-' }
+                                            </p>
+                                        </div>
+                                    </section>
+                                </SwiperSlide>
+                            )) }
+                        </Swiper>
+                    ) }
                 </section>
             </section>
             <hr className="normal" />

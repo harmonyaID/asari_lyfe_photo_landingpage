@@ -4,5 +4,6 @@ declare global {
     interface Window {
         timezone    : string
         bootstrap   : bootstrap
+        fbq         : any
     }
 }
